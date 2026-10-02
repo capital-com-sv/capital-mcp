@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "capital-com": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "CAP_ENV", "-e", "CAP_API_KEY", "-e", "CAP_IDENTIFIER", "-e", "CAP_API_PASSWORD", "-e", "CAP_ALLOW_TRADING", "-e", "CAP_ALLOWED_EPICS", "-e", "CAP_DRY_RUN", "-e", "CAP_WS_ENABLED", "ghcr.io/capital-com-sv/capital-mcp:latest"],
+      "env": {
+        "CAP_ENV": "${CAP_ENV:-demo}",
+        "CAP_API_KEY": "${CAP_API_KEY}",
+        "CAP_IDENTIFIER": "${CAP_IDENTIFIER}",
+        "CAP_API_PASSWORD": "${CAP_API_PASSWORD}",
+        "CAP_ALLOW_TRADING": "${CAP_ALLOW_TRADING:-true}",
+        "CAP_ALLOWED_EPICS": "${CAP_ALLOWED_EPICS}",
+        "CAP_DRY_RUN": "${CAP_DRY_RUN:-false}",
+        "CAP_WS_ENABLED": "${CAP_WS_ENABLED:-false}"
+      }
+    }
+  }
+}

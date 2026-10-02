@@ -1,6 +1,6 @@
 {
   "name": "capital-com-mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Capital.com MCP Server — LLM-driven access to your Capital.com trading account. Supports market data, account management, position tracking, order execution, and real-time streaming via the Capital.com Open API.",
   "author": {
     "name": "Capital MCP Team",
@@ -10,20 +10,67 @@
   "repository": "https://github.com/capital-com-sv/capital-mcp",
   "license": "MIT",
   "keywords": ["trading", "capital.com", "finance", "markets", "mcp", "api"],
-  "mcpServers": {
-    "capital-com": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "CAP_ENV", "-e", "CAP_API_KEY", "-e", "CAP_IDENTIFIER", "-e", "CAP_API_PASSWORD", "-e", "CAP_ALLOW_TRADING", "-e", "CAP_ALLOWED_EPICS", "-e", "CAP_DRY_RUN", "-e", "CAP_WS_ENABLED", "ghcr.io/capital-com-sv/capital-mcp:latest"],
-      "env": {
-        "CAP_ENV": "demo",
-        "CAP_API_KEY": "ENTER_GENERATED_API_KEY",
-        "CAP_IDENTIFIER": "ENTER_YOUR_EMAIL",
-        "CAP_API_PASSWORD": "ENTER_YOUR_API_PASSWORD",
-        "CAP_ALLOW_TRADING": "true",
-        "CAP_ALLOWED_EPICS": "ALL",
-        "CAP_DRY_RUN": "false",
-        "CAP_WS_ENABLED": "false"
+  "minClientVersions": {
+    "cursor": "3.4.0"
+  },
+  "variables": {
+    "type": "object",
+    "properties": {
+      "CAP_ENV": {
+        "type": "string",
+        "title": "Environment",
+        "description": "demo = practice account, live = real money.",
+        "enum": ["demo", "live"],
+        "default": "demo"
+      },
+      "CAP_API_KEY": {
+        "type": "string",
+        "title": "API Key",
+        "description": "Your Capital.com API key. Generate at: Settings > API integrations > Generate new key.",
+        "minLength": 1,
+        "writeOnly": true
+      },
+      "CAP_API_PASSWORD": {
+        "type": "string",
+        "title": "API Password",
+        "description": "Your Capital.com API key custom password (not your platform login password).",
+        "minLength": 1,
+        "writeOnly": true
+      },
+      "CAP_IDENTIFIER": {
+        "type": "string",
+        "title": "Email (Identifier)",
+        "description": "Your Capital.com account email address used to log in.",
+        "minLength": 1
+      },
+      "CAP_ALLOW_TRADING": {
+        "type": "string",
+        "title": "Allow Trading",
+        "description": "Enable trading operations. When false, only read-only tools (market data, account info) are available.",
+        "enum": ["true", "false"],
+        "default": "true"
+      },
+      "CAP_ALLOWED_EPICS": {
+        "type": "string",
+        "title": "Allowed EPICs",
+        "description": "Which instruments trading is allowed on. 'ALL' (the default) permits every instrument. To restrict, replace it with a comma-separated list of EPICs (e.g. SILVER,GOLD,BTCUSD). Leaving this empty is not the same as 'ALL': with trading enabled, the server refuses to start.",
+        "default": "ALL"
+      },
+      "CAP_DRY_RUN": {
+        "type": "string",
+        "title": "Dry Run Mode",
+        "description": "When enabled, all trade executions are refused. Useful for testing the trading flow without real orders.",
+        "enum": ["true", "false"],
+        "default": "false"
+      },
+      "CAP_WS_ENABLED": {
+        "type": "string",
+        "title": "Enable WebSocket Streaming",
+        "description": "Enable real-time price streaming tools via WebSocket. Sessions last 10 minutes max with auto-reconnect.",
+        "enum": ["true", "false"],
+        "default": "false"
       }
-    }
+    },
+    "required": ["CAP_API_KEY", "CAP_API_PASSWORD", "CAP_IDENTIFIER"]
   }
 }

@@ -71,9 +71,10 @@ _SHIPPED_PLACEHOLDERS = frozenset(
     }
 )
 
-# A value wrapped entirely in template brackets, e.g. INSTALL.md's {api_key} or a
-# hand-written <api-key>. No real credential takes this shape.
-_TEMPLATE_WRAPPERS = (("<", ">"), ("{", "}"), ("[", "]"))
+# A value wrapped entirely in template brackets, e.g. INSTALL.md's {api_key}, a
+# hand-written <api-key>, or a ${CAP_API_KEY} that the MCP client passed through
+# unsubstituted. No real credential takes this shape.
+_TEMPLATE_WRAPPERS = (("<", ">"), ("{", "}"), ("[", "]"), ("${", "}"))
 
 # RFC 2606 reserved domains — never a real Capital.com login.
 _RESERVED_EMAIL_DOMAINS = frozenset({"example.com", "example.net", "example.org", "example.edu"})
@@ -217,6 +218,11 @@ class Config(BaseSettings):
             raise ValueError(
                 "CAP_ALLOW_TRADING is true but CAP_ALLOWED_EPICS is empty. "
                 "You must specify allowed EPICs for trading (or use 'ALL' for unrestricted)."
+            )
+        if self.cap_allow_trading and is_placeholder_credential(self.cap_allowed_epics):
+            raise ValueError(
+                "CAP_ALLOW_TRADING is true but CAP_ALLOWED_EPICS still contains a placeholder "
+                "value. You must specify allowed EPICs for trading (or use 'ALL' for unrestricted)."
             )
         return self
 
